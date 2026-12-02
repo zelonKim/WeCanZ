@@ -18,7 +18,7 @@ export class GatheringService {
 
   private readonly logger = new Logger(GatheringService.name);
 
-  @Cron(CronExpression.EVERY_10_MINUTES)
+  @Cron(CronExpression.EVERY_DAY_AT_NOON)
   async autoCompleteExpiredGatherings() {
     try {
       const twelveHoursAgo = new Date(Date.now() - 12 * 60 * 60 * 1000); // 12시간이 경과한 모임
